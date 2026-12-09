@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="単語テストメーカー">
+<meta name="theme-color" content="#111827">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAR0UlEQVR42u2da4wk1XXH/+dWVb+n57EvAoawZpnNrhcQ+IklNolMcIRxQt5xPkQWDiERifPBzsP+YBZZxoojJxGK8iEKiohkL9FicAjkJZsAMQ+BCS9bwcsuy9o7m/HCzu68+ll1Tz5UT3dVd1d3V81239s9tzRaeoe7XbeqfnXuveee/zn0CzctwD8IADjw2T848Bk0cINAGw6273YWDn9h55cM1CB8lj4NunebJvS6Ej4vgc4j+os6j8gGUTco2R1EnDvY+U/MdSW5LrJjI2ZsxhawGf5/7AHPFANSne7gYN2mCb2uZM+L0GVY6flFPEgD/e7gAN2mCb2uZM+LgkOYzYYMQ0aHzfAbCEOGIaMrGSAIQ4YhoysZoTmHIcOQ0dZAGDIMGVENhCHDkBHVQBgyDBnc331uyDBkhL9QGDIMGVFntAf0wxsythoZYT+HIcOQEe62bWyGISOq26Lvfr8hY2uS0dqyN2QYMjp7JQwZhoyoXglDhiEjqtvCkGHIiOq2bcgwZERdlzBkGDKiYuJtQ4YhI+qMts7R94YMhWS0hwkaMgwZ3dznhgxDRqT73JBhyOhoIAwZhoxo97khw5DRx31uyDBkdHefGzIMGd3OKAwZhoyo6xKGDENG1Bnt8SAj8AsmUEd7Cn8hdfSKwr3q36CjV4M2CFxmqFcEApjHhowAHHq/W0KACMyoe2DZ8wtjJeUJtm9rQI0L4Obnvg02fs+8wV/gEvwvcCyQAAOeBKA1GZGZfXQgw8/GZFmQjPUS1z22bJotipRN/q3v69vte8Z4uZR6NGiiQwBHXhczv7Mmq3UWgvIZsi1ICdaTDN99ri0ZRESElXV2bLz3PekPXJ3ef4Wz+xI7m6aobGgKDgpscvfoEgMET+L4ovv6qfrzR6tP/6B6bk1O5YQQG2ONTjajYQc/euuChmQIQbU6ai5/7GDuV2/KHbgyhck63jrjPvpC+b7H18o1LmTIk3rZDLTg0IwMy6K1El+0w/r87TMfuiYNgBlSgsJT0XE8GtMRQAgAOL7oHvqn88/8oDpbEJ7UiwwA9NFfWtCNjPOrfN3+1Fc+Mzc3LaQENm7lJB3MkAxLQEp88cHlf/ivtW1Tomk/1JMRXMrqM5qslfi6/am//rO5Qk54HiwLE3kQwaKGObzr16dB+Mcn12fy5K9ilNsMNHdltZmBouZi13brq388V8gJKSeWjNbdFwDgMe76tekbr86slNkSGtgMAvt7K5r4MwAQUbXGd/3+zPSU8LwJHEqiTIjvHPvyb83sKIpKHSQUjyaRYYKqfKBC0GqJP/4zufcdSE/waNLdfhAkY64g/uhjxYrLgkgTn7XQxDvOgG3jEzfngbFfkiTjgxm3vj97+Q67Um/cAeX+J6HDjpqwUCrzdfvSey5zpNwqA0rb4OIx0jbdcl22VJNCaOGZFDrstRKh7vIHr0mH3IVbjQ8AwA370imHJGvhsxY67MIzw7Jp3+7U1hxTmiMLgCt22dsKVt1r3QeFKwahPj6DUPcwOy0uf5e1leHwt52LWbF7p1Vz2R9b1a4lhfLIHd9ypB3KZ7cqF4HtLkugkCGph2dSqI/pIjR3T8wBwJ9w6OB/ElpF+5mjeSdZA/+TrQkZbIhA6E6S+kir4IRUFRkwZERWe1S4mwH4wwoptRk01LeQvfH1nKiNiadAgLHieQYlD4yIWhn65tkiSGaiMVsjM3ULHxwNGRjEfT5yvUnsib3XCA/r/PENxidfOXL49CtiHMlQajPQI7PPWJABQFioVblWY6K2qb6cyttfOf7U/T984fDpV7+3+uM/effBKTstxgcS0kBhZWukUYs7mjCOHF597JGS53JQqSBJpquZuY8v3Df/rZnUVMoS97z+77NO9rPvvsFjaZEYg9WKHto7WwsyKJ798AM+jjyweu9Xz8/OCemFOkmu5RWXj0w9ZtXJIXG+XvnwjvlPXfo+yRy0HMxDd9Vv6hTdJDAjVmXa42gzhEClzI9+szQ7Z6XSyGRaD12C057z5C2PWpesOaVsDW7BTv391b8862QlhzWLBCkb7sghjQsJQ5ZIF72urZyMBO8WEVyXXZc9lums9Zd/s71QEMzwIDPCvufNJ04uHJ8r5yXxSr3y9Wt/c19hZ3BA8ftw+gwWz/Lw1rkMzBbp8otg28ldYWqV3LZWWvh4oZeWpJqdkvbsjJ3KgMEE+zvLJ/7i/75dFFmAlrH26Suu/8TF17gs7SYZDCIsvI3jp9ixMdRd1tNn2HWx93KKe33cZlAVafyFJmRwfNvrrGdrO5afuuXhH3ln/f2qM9X13/6fB0kKi616ujq9cNGd+HkGB0tgEsGTWHyHHbuhzx7SD4C0g6VlrJcC+vo4bCkkIxB9rpaMRO5z9vjH82++9MmHf7T72G2vPlSRrkV0+2sPnSyfy1kpV7hWzXnPIzfWVixC+3TXFxQRDT3qzBfSxt5tHoXPeiD3ua1+NKEEwzGtUeWlX/y3iledq808tf7GoaPf2pUuPLL4/e3pgudJL1fb/8jPTS/sktkakG0jw7YwV6SFM5xODXNfh1BzUcihkEs4tVKeMcbWLefOgC/kjJs/8PhPP3PwP+vkzqWm7n3rGQGaSeWkh1q+cul3r3rXi1ct58vkTXU11z/5E6jVcW5lWDt/vs0oZLHnUmpFCyeedijKJWQrJyP2bA0AyEt7Fz9/1e7M2ydveNFZz2Yth5khRT1dnV7Ytfc/DspsDWuI8njZFvbtprUSPAmi4dgPwlQOlChfRHtCGEVZpuyuXrmR2oz4qwApkcta197Ib93/4erF585cccIpZUESjnTc1FX/cmPKc95ZreydT++ZT/XwRBVy47OxoiL/mAhtmisZTeKD4j/s2+4o/uzN6d1f+wjemlkV61XPW3LXL3v4BufYrvP1yvyV6c98biaToR5wsJ8TYWg/F2R/RWFmOlvH3H6DwVGcsg79+cyx7xXfsH/j0Pl/frtc/r1LPnLz73zI+11PUGH/gbRlNdypvW6+tjtxTfe5spyFYff5WJARjuSgPQesPbj0Jnlnhet5y08A5Ixs92Soe7JqyQhlE1RFRuLn5/9DKcFgS1AeKY8lsWi5UGmMAwWVkxGZTVBzm4H2FBfkf7NFYjKi2NWT0bUAoMIcwpt81WiSdAmqbUYj74EONoONNGFg9/lobAZ3FuMZR5uBCZavKCWjPbOP4oz05kDS3NxDICM051BJxtCmDOOqW0nomcSFfV72uNuMCdStaGAzApWaNKlvAqNbCdwKVkwGCPb4kjHZupVWyQ5FZIQ9pGprIpHRrXSsZlklGZ3SBAVkJHiX9dGtDG/7hqGYjDY55NjYDE10K8mVKYMoIVkxGcEwQdUV9sZQt7JJZUp/0QqrJGNw9/lwyeD4WTp00K1sRpky4JxDIRm+Eyxk2TW3GVrpVrA5ZcogK1qFZLRn9lFTrzVZpI8eupWEypTBw4zVkRHK7KOqki/F3n7TRreyeWVKbzJYIRnU230+6hrP46Vb2bwyJbY0YeTzQlsLMmLvs+ihW9mEMqX/aMIqbYb/V1uLuvBsdCuRCSfVkNE1TFABGfFdYfroVoYdDKbKZvTP7DMaMihRcg5Mum6FldqMXtkER2cz2ip+G91KLPf5MMkIq+xVkYHkyX0mUrfCA7rPh0wGo68cciRkNNznbHQrA7vPh09GPzmkrjajdy55TE7xBJVktEsTFJCxCZuBSa+aoJaMkDRBDRkwApY4GysjJKPl51BMhsGiTU9BcR7HcMjgVqpJYzN0sxmsmIyN3OdqbQZ15GS9cLqVCZh8qCKjPZugktHE92EnMx7Sg4iI4pRyvFN0dM3sM0oy4rjPhznPSPwIo3QrRMjnxVjbjFalJkVkhHQrSshImmqyl26FAE/iA9dnPnVHsTAlxm+I6ZhzKCEjMrPPSCve0gXVrfhXZeMbD6wun/O+8KVtUTssOtdbUTuatNznisnoWmM3lm4lhUy2XeZYKfPOXfTcM5VjR2tX7k1J2WVvVt96Kz3kkKOyGYHVilIyEkTpNXUrUnIma/3V327P54X/mvocfOnQuZe+WyFCqcRR76XW9VZU24wuifGV1U9PVI/HDx8nQrEoMlnRNqz4/6vTYIxBvZWukT4jJ6M151BIBm066MZ1G3FZTcvRwx606VZ4mNs6TVVLIRdz/sHxU7xdWDKoLfe52irZm3tHG1G+NJBvQ/d6K1BNRnBXlnWqn57EFSbbf3qT4etWanXQht0ayg+h5iGfja1qUTyaBHzWtg5kbMZ9DkI2R825hf/B/7Pr8xiDeiukeDSJDBNURgYlKaxh21Qp8Rf+9Kxlb6jnGCC8eayezVK5zFHvq+b1VgZynw+NjO6ZfVSNJhQfi2xOfPD6zIMPrO7cZb30YrVt9pDN0uqK3LM3NZa6lQ33hloyelVqGlldU0KS/AsAbrujuLTkPf9spW0SSkC5xHvmU5/93GwmQ109YK3u8XBXs5vPYKyKjEhpwkgr3lJsq+vf9KmiuPvL246+Xi+XZejxM0AYa90Ka0AG+3MOlWTEd5+3RXLM/5Qz+oRdIyKDVZKBTmmCmirZm6u30tv5gXEPQVdERrd4DiVk0CbrrWDSos9JPRkhaYIaMsgEkOpoM0LSBGVkmBhjXclAK55DKRk0HDelIWMznkkAgpXXT9+o1GRsR1cfthKb0b5lr2o0adbwMnC0Px1FZHTP7KNwnsGAKw0YYIYrG15jZWSEVivqyPBFK46Ns6veiTMuAOati4UgrNXk8SU35ZBUaDMovJRlpbWQLULF5f897QKQW3keCpw87y2uS7sZoqZiNGk2EMrJaGh2iZ57ozIhMsZEhx8H/+yp2mpV2kI9GeHVirr66S4jn6HvvF47teQJGla2aM0PQfAYR14rZxySrJ6M0JxDZZVswLFoaV1+84UybcmRxWMIwtM/rL68WM87JEE6+J+EejIIAHkSxaz4u8fXTr7j2gKe3FpTUTA8xl3fXm1En+rhsxY6kOF/tiyUa/z5B5Z9m7p1li0ewxK458nVlxfrU2khWZfdDKEDGf7yyZMoZOjpo7W7v7EsCJKHqFXUZ4VSl7AFDr9Wvve5temscKUWZASiz5WTsdHAY8wW6L4n1hm4+1emAXgSQkym89RjCMAROPxq6Q8eWy6kSbcdUKEPGf5nT2LblLj/v0u337f09opniUZKBSknYaBhQHJjRmURPOZDj698+l+XC2khyF+kqCejeRZ6/52n9SGj2cASWCnzzqL4w5umbn1vNp+mYCr7sV6vNr0aT5yofvGJ1ZcXa9NZq+Hn0IkMoAmHTmT4hyVQcVF1+bJt1i3XZg/Op6+8yJ7Lj3fg10qV31xynz1Ve+j75VcW6yAU0sKTuowmbWdpwMGkFxnNWaogVOpcqnPaprm82L3TzqUJvtKV4kRCRGz7cu/iURwdkdTZbe5zXZ7EG2fdMyW5VpMZm3IOgUiftUlnt20NbUbr+hkeI+VQJkWSsVLlF07UJLdCQBCoiduunIt1XQkunDoShvYTeRCQcsgR2J4TkiFB0JgMUN/E+ArJaH5muAwQbAuORY30Xz0EpRwoOsmBMmEcSDjf/JKoBh2F1pj6lLlg6pnIC2CC3NiU1yo6k/vIIXUlI9iAN7SjHMynxh11W6jhc2z9kgMocKAPHMiH0dYg8LlxFu6mLkFHA0JIb8IhyhVG7iRI7iB6jNlakaHtHVSohR/udUVlEzRkbHUyuhYANGQYMlqrFWMzDBlR1yUMGYaMqOsShgxDRlQDYcgwZEQ1EIYMQ0ZUA2HIMGRENRCGDENGVANhyDBk9HOfGzIMGX2yCRoyDBldiw4bMgwZbd22jc0wZER1WyQt5mDImHAy2jP7GDIMGRyacxgyDBkRvRKGDENGVLeFIcOQEdVt25BhyOBBsgkaMgwZ4dKhhgxDRsQZ7X5dN2RsUTLawwQNGYaMbu5zQ4YhI9J9bsgwZHQ0EIYMQ0a0+9yQYcjo4z43ZBgyurvPDRmGjG5nFF0VtIl9agPdwW4Vu2LVAUmsDDbXFeu6mvEcpMpm9A1FG7SBZjZDv+uK/bxE8LuVvFuIWTIyRgY3pTZjAq7r/wHu0wky/xv42QAAAABJRU5ErkJggg==">
+<title>単語テストメーカー</title>
+<style>
+:root{
+  --bg:#f3f4f8; --card:#ffffff; --card2:#f8f9fc; --text:#111827; --sub:#6b7280; --line:#e5e7eb;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --accent2:#0ea5e9;
+  --ok:#10b981; --ok-soft:#ecfdf5; --ng:#f43f5e; --ng-soft:#fff1f2; --warn:#f59e0b; --warn-soft:#fffbeb;
+  --head1:#111827; --head2:#312e81;
+  --shadow:0 1px 2px rgba(17,24,39,.04),0 4px 16px rgba(17,24,39,.06);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0f19; --card:#151b2b; --card2:#1b2234; --text:#e5e7eb; --sub:#94a3b8; --line:#263049;
+    --accent:#818cf8; --accent-soft:#1e1b4b; --accent2:#38bdf8;
+    --ok:#34d399; --ok-soft:#052e24; --ng:#fb7185; --ng-soft:#3b0d18; --warn:#fbbf24; --warn-soft:#3a2a05;
+    --head1:#0b0f19; --head2:#1e1b4b;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  -webkit-text-size-adjust:100%;font-size:15px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.hidden{display:none!important}
+.en{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+
+/* header */
+header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 12px) 18px 14px;
+  background:linear-gradient(135deg,var(--head1),var(--head2));color:#fff}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#0ea5e9);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.brand h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.02em}
+.brand small{display:block;font-size:11px;opacity:.7;font-weight:600;margin-top:-1px}
+.pill{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.ctitle{font-size:13px;font-weight:800;color:var(--sub);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:.03em}
+.muted{color:var(--sub)}
+.small{font-size:12px}
+
+/* stats tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.tile b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.tile span{font-size:11px;color:var(--sub);font-weight:700}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin-top:12px}
+.meter i{display:block;height:100%}
+
+/* segmented */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{padding:9px 2px;border-radius:9px;font-size:13px;font-weight:700;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){.seg button.on{background:var(--accent-soft)}}
+
+/* range */
+.range{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
+.range label{font-size:12px;font-weight:700;color:var(--sub)}
+.num{width:100%;padding:11px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);font-size:18px;font-weight:800;text-align:center;outline:none}
+.num:focus{border-color:var(--accent)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:12px;font-weight:700;position:relative;overflow:hidden}
+.chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chip .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ok)}
+.rinfo{font-size:12px;color:var(--sub);font-weight:600;margin:10px 0 12px}
+.rinfo b{color:var(--text)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:14px;border-radius:14px;font-weight:800;font-size:15px;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.primary{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{background:#6366f1}}
+.btn.sub{background:var(--accent-soft);color:var(--accent)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.danger{background:var(--ng-soft);color:var(--ng)}
+.btn.sm{padding:10px;font-size:13px;border-radius:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn small{font-weight:600;opacity:.8;font-size:11px}
+.btn .stack{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+
+.review{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:none}
+.review .ico{font-size:26px}
+.review .t{flex:1}
+.review .t b{display:block;font-size:15px}
+.review .t span{font-size:12px;opacity:.9}
+.review button{background:rgba(255,255,255,.95);color:#c2410c;font-weight:800;border-radius:12px;padding:10px 14px;font-size:13px}
+
+.empty{text-align:center;padding:34px 18px}
+.empty .big{font-size:42px}
+.empty h2{font-size:17px;margin:8px 0 6px}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;width:100%}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:700;color:var(--sub)}
+nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent)}
+
+/* quiz */
+#quiz{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.qtop{padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.qclose{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:18px;font-weight:700;color:var(--sub)}
+.qprog{flex:1}
+.qprog .lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.qprog .track{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.qprog .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.qbody{flex:1;overflow-y:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;box-shadow:var(--shadow);text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.qmeta{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:var(--card2);border:1px solid var(--line);color:var(--sub)}
+.tag.ng{background:var(--ng-soft);color:var(--ng);border-color:transparent}
+.tag.new{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qprompt{font-weight:800;word-break:break-word;line-height:1.3}
+.qprompt.en{font-size:34px}
+.qprompt.ja{font-size:21px;line-height:1.45}
+.qprompt.ja.long{font-size:17px}
+.audio{display:flex;justify-content:center;gap:8px}
+.audio button{padding:7px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:700}
+.audio button.speaking{border-color:var(--accent);color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:15px;transition:transform .08s}
+.opt:active{transform:scale(.985)}
+.opt .k{width:26px;height:26px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--sub)}
+.opt.en{font-size:17px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.opt.wrong .k{background:var(--ng);color:#fff;border-color:var(--ng)}
+.opt.dim{opacity:.45}
+.opt.skip{border-style:dashed;background:transparent;color:var(--sub);font-size:13px;padding:10px 14px}
+.spell input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:800;text-align:center;outline:none}
+.spell input:focus{border-color:var(--accent)}
+.spell input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.spell input.ng{border-color:var(--ng);background:var(--ng-soft)}
+.spell .hint{font-size:13px;font-weight:700;color:var(--warn);text-align:center;margin-top:8px}
+.spell .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.spell .res{text-align:center;font-weight:800;margin-top:10px}
+.diff-ng{color:var(--ng);text-decoration:underline;text-decoration-thickness:2px}
+.fb{border-radius:16px;padding:12px 14px;font-size:13px;animation:pop .25s ease}
+.fb.ok{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.fb.ng{background:var(--ng-soft);border:1px solid color-mix(in srgb,var(--ng) 35%,transparent)}
+.fb .st{font-weight:800;font-size:15px;margin-bottom:4px}
+.fb .pair{font-weight:700;font-size:14px}
+.fb .note{color:var(--sub);font-size:12px;margin-top:4px}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.selfgrade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answer-reveal{font-size:19px;font-weight:800;padding:14px;border-radius:14px;background:var(--card);border:1.5px dashed var(--accent);text-align:center}
+
+/* result */
+.ring{width:150px;height:150px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .v b{font-size:34px;font-weight:800;line-height:1}
+.ring .v span{font-size:12px;color:var(--sub);font-weight:700;margin-top:4px}
+.mlist{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow-y:auto}
+.mitem{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13px}
+.mitem .no{font-size:11px;font-weight:800;color:var(--sub);min-width:36px}
+.mitem .e{font-weight:800;font-size:15px}
+
+/* list */
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);outline:none}
+.search:focus{border-color:var(--accent)}
+.filters{display:flex;gap:6px;margin:10px 0}
+.wrow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.wrow:last-child{border-bottom:none}
+.wrow .no{font-size:11px;font-weight:800;color:var(--sub);width:38px;flex-shrink:0}
+.wrow .e{font-weight:800;font-size:15px;min-width:90px}
+.wrow .j{flex:1;font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--line)}
+.dot.ok{background:var(--ok)} .dot.ng{background:var(--ng)}
+
+/* add */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;font-size:13px;margin-bottom:8px;align-items:flex-start}
+.steps li::before{content:counter(s);width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.prompt-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap;max-height:180px;overflow-y:auto;margin:10px 0}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-size:14px;outline:none;resize:vertical}
+textarea:focus{border-color:var(--accent)}
+.prev{margin-top:12px}
+.prev .sum{font-size:13px;font-weight:700;margin-bottom:8px}
+.prev table{width:100%;border-collapse:collapse;font-size:13px}
+.prev td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.prev td.n{color:var(--sub);font-weight:800;width:44px}
+.prev td.e{font-weight:800}
+.prev tr.upd td{background:var(--warn-soft)}
+.prev .errs{background:var(--ng-soft);color:var(--ng);border-radius:10px;padding:10px;font-size:12px;margin-bottom:8px}
+.prevwrap{max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:0 6px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:12px;font-weight:700;color:var(--sub)}
+.field input{width:100%;min-width:0;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);outline:none;font-size:15px}
+.field input:focus{border-color:var(--accent)}
+.grid3{display:grid;grid-template-columns:80px 1fr;gap:8px}
+
+/* settings */
+.set{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.set:last-child{border-bottom:none}
+.set .l b{display:block;font-size:14px}
+.set .l span{font-size:12px;color:var(--sub)}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex-shrink:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--ok)}
+.sw.on::after{transform:translateX(20px)}
+.help p{font-size:13px;margin:0 0 8px}
+
+/* modal & toast */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 12px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:#111827;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <h1>単語テストメーカー</h1>
+    </div>
+    <div class="pill" id="head-pill">0語</div>
+  </div>
+</header>
+
+<main>
+  <!-- テスト -->
+  <section id="v-home"></section>
+  <!-- 単語一覧 -->
+  <section id="v-list" class="hidden">
+    <div class="card">
+      <input class="search" id="list-search" type="search" placeholder="英語・意味・番号で検索">
+      <div class="filters" id="list-filters">
+        <button class="chip on" data-f="all">すべて</button>
+        <button class="chip" data-f="ng">苦手</button>
+        <button class="chip" data-f="new">未テスト</button>
+        <button class="chip" data-f="ok">習得</button>
+      </div>
+      <div class="small muted" id="list-count"></div>
+      <div id="list-body"></div>
+    </div>
+  </section>
+  <!-- 追加 -->
+  <section id="v-add" class="hidden">
+    <div class="card">
+      <div class="ctitle">写真から追加する方法</div>
+      <ol class="steps">
+        <li><span>単語帳のページを写真に撮る（見出し語番号が写るように）</span></li>
+        <li><span>下の「指示文をコピー」を押して、ChatGPTやGeminiに<b>写真と一緒に</b>送る</span></li>
+        <li><span>返ってきた文字をコピーして、下の欄に貼り付ける</span></li>
+        <li><span>「読み込む」で中身を確認して、まちがいがなければ「登録する」</span></li>
+      </ol>
+      <div class="prompt-box" id="ai-prompt"></div>
+      <button class="btn sub sm" id="copy-prompt">📋 指示文をコピー</button>
+    </div>
+    <div class="card">
+      <div class="ctitle">まとめて貼り付け</div>
+      <textarea id="paste" placeholder="例）&#10;301 | abandon | を捨てる；を断念する&#10;302 | absorb | を吸収する"></textarea>
+      <div class="row2" style="margin-top:10px">
+        <button class="btn ghost sm" id="paste-clear">クリア</button>
+        <button class="btn primary sm" id="paste-parse">読み込む</button>
+      </div>
+      <div class="prev hidden" id="preview"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">1語ずつ追加</div>
+      <div class="grid3">
+        <div class="field"><label>番号</label><input id="one-no" type="number" inputmode="numeric" min="1"></div>
+        <div class="field"><label>英単語</label><input id="one-en" class="en" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      </div>
+      <div class="field"><label>意味</label><input id="one-ja"></div>
+      <button class="btn primary sm" id="one-add">追加する</button>
+    </div>
+  </section>
+  <!-- 設定 -->
+  <section id="v-set" class="hidden">
+    <div class="card">
+      <div class="ctitle">テストの設定</div>
+      <div class="set"><div class="l"><b>英語を自動で読み上げる</b><span>英単語が出たときに発音を流します</span></div><button class="sw" id="sw-auto"></button></div>
+      <div class="set"><div class="l"><b>効果音</b><span>正解・不正解の音</span></div><button class="sw" id="sw-sound"></button></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">バックアップ</div>
+      <p class="small muted" style="margin:0 0 10px">単語と成績はこの端末の中だけに保存されています。ホーム画面のアプリを消すと全部消えるので、ときどきバックアップを保存してください。</p>
+      <div class="row2">
+        <button class="btn sub sm" id="export">⬇︎ 保存する</button>
+        <label class="btn ghost sm" style="cursor:pointer">⬆︎ 読み込む<input type="file" id="import" accept=".json,application/json" class="hidden"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">リセット</div>
+      <div class="row2" style="margin-bottom:8px">
+        <div class="field" style="margin:0"><label>番号（から）</label><input id="del-from" type="number" inputmode="numeric"></div>
+        <div class="field" style="margin:0"><label>番号（まで）</label><input id="del-to" type="number" inputmode="numeric"></div>
+      </div>
+      <div class="row2" style="margin-bottom:12px">
+        <button class="btn ghost sm" id="reset-range">この範囲の成績を消す</button>
+        <button class="btn ghost sm" id="del-range">この範囲の単語を削除</button>
+      </div>
+      <button class="btn danger sm" id="reset-stats" style="margin-bottom:8px">すべての成績を消す（単語は残す）</button>
+      <button class="btn danger sm" id="reset-all">単語も成績もすべて削除する</button>
+    </div>
+    <div class="card help">
+      <div class="ctitle">使い方</div>
+      <p><b>テスト</b>：番号の範囲を選んで「ランダム20問」か「全問」。出題形式は 英→日・日→英・音声・スペル の4つ。</p>
+      <p><b>苦手</b>：まちがえた単語や「わからない」を押した単語は苦手に入ります。次に正解すると外れます。</p>
+      <p><b>今日の復習</b>：まちがえた単語は翌日、正解した単語は 1→3→7→14→30日後 に復習に出ます。</p>
+      <p><b>4択について</b>：選択肢は自分で登録した単語から作ります。登録が4語未満のあいだは、答えを見て自分で○×をつける形式になります。</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <div class="in">
+    <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>テスト</button>
+    <button data-v="list"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>単語一覧</button>
+    <button data-v="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>追加</button>
+    <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>設定</button>
+  </div>
+</nav>
+
+<!-- テスト画面 -->
+<div id="quiz" class="hidden">
+  <div class="qtop">
+    <button class="qclose" id="q-close" aria-label="やめる">✕</button>
+    <div class="qprog">
+      <div class="lbl"><span id="q-label"></span><span id="q-count"></span></div>
+      <div class="track"><div class="fill" id="q-fill"></div></div>
+    </div>
+  </div>
+  <div class="qbody" id="q-body"></div>
+</div>
+
+<!-- 編集シート -->
+<div class="modal hidden" id="edit-modal">
+  <div class="sheet">
+    <h3 id="edit-title">単語を編集</h3>
+    <div class="field"><label>英単語</label><input id="edit-en" class="en" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    <div class="field"><label>意味</label><input id="edit-ja"></div>
+    <div class="small muted" id="edit-stat" style="margin-bottom:12px"></div>
+    <div class="row2" style="margin-bottom:8px">
+      <button class="btn ghost sm" id="edit-speak">🔊 発音</button>
+      <button class="btn primary sm" id="edit-save">保存</button>
+    </div>
+    <div class="row2">
+      <button class="btn danger sm" id="edit-del">削除</button>
+      <button class="btn ghost sm" id="edit-cancel">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+'use strict';
+/* ========== 保存 ========== */
+const KEY = 'my_wordtest_hs_v1';
+const SRS = [1, 3, 7, 14, 30];
+const BLOCK = 50;
+let S = { words: {}, stats: {}, prefs: { dir: 'en2ja', auto: true, sound: true, order: 'num', from: null, to: null } };
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      S.words = d.words || {};
+      S.stats = d.stats || {};
+      Object.assign(S.prefs, d.prefs || {});
+    }
+  } catch (e) { console.warn(e); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('保存できませんでした（端末の空き容量を確認してください）'); }
+}
+
+/* ========== 小道具 ========== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function shuffle(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+function dstr(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return dstr(d); }
+function norm(s) { return String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").trim().replace(/\s+/g, ' ').toLowerCase(); }
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2400); }
+
+function allWords() { return Object.values(S.words).sort((a, b) => a.no - b.no); }
+function st(no) { return S.stats[no] || (S.stats[no] = { c: 0, w: 0 }); }
+function status(no) {
+  const s = S.stats[no];
+  if (!s || (s.c + s.w) === 0) return 'new';
+  return s.wrong ? 'ng' : 'ok';
+}
+function dueList() {
+  const t = dstr();
+  return allWords().filter(w => { const s = S.stats[w.no]; return s && s.due && s.due <= t; });
+}
+function inRange(from, to) { return allWords().filter(w => w.no >= from && w.no <= to); }
+
+/* ========== 音声・効果音 ========== */
+let voices = [];
+function refreshVoices() { if ('speechSynthesis' in window) voices = speechSynthesis.getVoices(); }
+if ('speechSynthesis' in window) { refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; }
+function bestVoice() {
+  if (!voices.length) refreshVoices();
+  const us = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('en-us'));
+  const pool = us.length ? us : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+  for (const k of ['Ava', 'Samantha', 'Allison', 'Nicky', 'Google US English', 'Enhanced', 'Premium']) {
+    const f = pool.find(v => v.name && v.name.includes(k)); if (f) return f;
+  }
+  return pool[0] || null;
+}
+function speak(text, rate = 1, btn = null) {
+  if (!('speechSynthesis' in window) || !text) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/~/g, ' something ').replace(/\//g, ' '));
+    u.lang = 'en-US'; u.rate = rate;
+    const v = bestVoice(); if (v) u.voice = v;
+    if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+let actx = null;
+function ctx() {
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  if (!actx) actx = new C();
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function tone(c, f, t, d, vol, type = 'sine') {
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.02);
+}
+function sfx(ok) {
+  if (!S.prefs.sound) return;
+  try {
+    const c = ctx(); if (!c) return; const t = c.currentTime + 0.01;
+    if (ok) { tone(c, 1046.5, t, 0.16, 0.22); tone(c, 1568, t + 0.09, 0.28, 0.2); }
+    else { tone(c, 196, t, 0.22, 0.14, 'square'); tone(c, 185, t + 0.2, 0.26, 0.12, 'square'); }
+  } catch (e) {}
+}
+
+/* ========== 画面切り替え ========== */
+let view = 'home';
+function go(v) {
+  view = v;
+  ['home', 'list', 'add', 'set'].forEach(k => $('v-' + k).classList.toggle('hidden', k !== v));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'home') renderHome();
+  if (v === 'list') renderList();
+  if (v === 'set') renderSet();
+  window.scrollTo(0, 0);
+  updateHead();
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
+function updateHead() { $('head-pill').textContent = `${Object.keys(S.words).length}語`; }
+
+/* ========== ホーム（テスト） ========== */
+const DIRS = [['en2ja', '英→日'], ['ja2en', '日→英'], ['listen', '音声'], ['spell', 'スペル']];
+function blocks() {
+  const map = new Map();
+  allWords().forEach(w => {
+    const b = Math.floor((w.no - 1) / BLOCK);
+    if (!map.has(b)) map.set(b, { from: b * BLOCK + 1, to: b * BLOCK + BLOCK, n: 0, ok: 0 });
+    const o = map.get(b); o.n++; if (status(w.no) === 'ok') o.ok++;
+  });
+  return [...map.values()];
+}
+function renderHome() {
+  const words = allWords();
+  const el = $('v-home');
+  if (!words.length) {
+    el.innerHTML = `<div class="card empty"><div class="big">📘</div><h2>まだ単語がありません</h2>
+      <p class="small muted">単語帳のページを写真に撮って、AIで文字にしてから貼り付けると、まとめて登録できます。</p>
+      <button class="btn primary" id="go-add" style="margin-top:14px">単語を追加する</button></div>`;
+    $('go-add').onclick = () => go('add');
+    return;
+  }
+  const n = words.length;
+  let ok = 0, ng = 0, nw = 0;
+  words.forEach(w => { const s = status(w.no); if (s === 'ok') ok++; else if (s === 'ng') ng++; else nw++; });
+  const minNo = words[0].no, maxNo = words[n - 1].no;
+  let from = S.prefs.from ?? minNo, to = S.prefs.to ?? maxNo;
+  const due = dueList();
+  const bl = blocks();
+
+  el.innerHTML = `
+    ${due.length ? `<div class="card review"><div class="ico">📅</div><div class="t"><b>今日の復習 ${due.length}語</b><span>前に解いた単語の復習日です</span></div><button id="start-review">始める</button></div>` : ''}
+    <div class="card">
+      <div class="ctitle">学習状況</div>
+      <div class="tiles">
+        <div class="tile"><b>${n}</b><span>登録</span></div>
+        <div class="tile"><b style="color:var(--ok)">${ok}</b><span>習得</span></div>
+        <div class="tile"><b style="color:var(--ng)">${ng}</b><span>苦手</span></div>
+        <div class="tile"><b>${nw}</b><span>未テスト</span></div>
+      </div>
+      <div class="meter"><i style="width:${ok / n * 100}%;background:var(--ok)"></i><i style="width:${ng / n * 100}%;background:var(--ng)"></i></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">出題形式</div>
+      <div class="seg" id="dir-seg">${DIRS.map(([k, l]) => `<button data-d="${k}" class="${S.prefs.dir === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="ctitle" style="margin-top:16px">範囲（見出し語番号）</div>
+      <div class="chips" id="chips">
+        <button class="chip" data-f="${minNo}" data-t="${maxNo}">全部</button>
+        ${bl.map(b => `<button class="chip" data-f="${b.from}" data-t="${b.to}">${b.from}–${b.to}<span class="bar" style="width:${b.ok / b.n * 100}%"></span></button>`).join('')}
+      </div>
+      <div class="range">
+        <input class="num en" id="r-from" type="number" inputmode="numeric" value="${from}">
+        <label>〜</label>
+        <input class="num en" id="r-to" type="number" inputmode="numeric" value="${to}">
+      </div>
+      <div class="rinfo" id="r-info"></div>
+      <div class="row2" style="margin-bottom:8px">
+        <button class="btn primary" id="start-20"><span class="stack">ランダム20問<small id="lbl-20"></small></span></button>
+        <button class="btn sub" id="start-all"><span class="stack">全問<small id="lbl-all"></small></span></button>
+      </div>
+      <div class="row2">
+        <button class="btn ghost sm" id="order-tg"></button>
+        <button class="btn ghost sm" id="start-ng">🔥 範囲の苦手だけ</button>
+      </div>
+    </div>`;
+
+  if (due.length) $('start-review').onclick = () => startQuiz(shuffle(due), '今日の復習');
+  document.querySelectorAll('#dir-seg button').forEach(b => b.onclick = () => {
+    S.prefs.dir = b.dataset.d; save();
+    document.querySelectorAll('#dir-seg button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  const fromEl = $('r-from'), toEl = $('r-to');
+  function upd() {
+    let f = parseInt(fromEl.value, 10), t = parseInt(toEl.value, 10);
+    if (isNaN(f)) f = minNo; if (isNaN(t)) t = maxNo;
+    if (f > t) [f, t] = [t, f];
+    S.prefs.from = f; S.prefs.to = t; save();
+    const list = inRange(f, t);
+    const ngc = list.filter(w => status(w.no) === 'ng').length;
+    const nwc = list.filter(w => status(w.no) === 'new').length;
+    $('r-info').innerHTML = list.length
+      ? `この範囲：<b>${list.length}語</b>（苦手 ${ngc}・未テスト ${nwc}）`
+      : 'この範囲には単語が登録されていません';
+    $('lbl-20').textContent = list.length ? `${Math.min(20, list.length)}問` : '';
+    $('lbl-all').textContent = list.length ? `${list.length}問` : '';
+    $('start-20').disabled = $('start-all').disabled = !list.length;
+    $('start-ng').disabled = !ngc;
+    document.querySelectorAll('#chips .chip').forEach(c => c.classList.toggle('on', +c.dataset.f === f && +c.dataset.t === t));
+    return list;
+  }
+  fromEl.oninput = toEl.oninput = upd;
+  document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () => { fromEl.value = c.dataset.f; toEl.value = c.dataset.t; upd(); });
+  const orderBtn = $('order-tg');
+  const setOrder = () => orderBtn.textContent = S.prefs.order === 'num' ? '↕ 全問：番号順' : '🔀 全問：シャッフル';
+  setOrder();
+  orderBtn.onclick = () => { S.prefs.order = S.prefs.order === 'num' ? 'shuffle' : 'num'; save(); setOrder(); };
+  const label = () => `No.${S.prefs.from}–${S.prefs.to}`;
+  $('start-20').onclick = () => { const l = upd(); startQuiz(shuffle(l).slice(0, 20), label() + ' ランダム'); };
+  $('start-all').onclick = () => { const l = upd(); startQuiz(S.prefs.order === 'num' ? l : shuffle(l), label() + ' 全問'); };
+  $('start-ng').onclick = () => { const l = upd().filter(w => status(w.no) === 'ng'); startQuiz(shuffle(l), label() + ' 苦手'); };
+  upd();
+}
+
+/* ========== テスト ========== */
+let Q = null;
+function startQuiz(list, label) {
+  if (!list.length) return;
+  ctx();
+  $('toast').classList.add('hidden');
+  Q = { list, i: 0, score: 0, missed: [], label, dir: S.prefs.dir, answered: false, shownAt: 0 };
+  $('quiz').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderQ();
+}
+function closeQuiz() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('quiz').classList.add('hidden');
+  document.body.style.overflow = '';
+  Q = null;
+  go(view);
+}
+$('q-close').onclick = closeQuiz;
+const tooSoon = () => Date.now() - (Q.shownAt || 0) < 400;
+const DIR_LABEL = { en2ja: '英→日', ja2en: '日→英', listen: '音声', spell: 'スペル' };
+
+function distractors(w, field) {
+  const pool = allWords().filter(x => x.no !== w.no && norm(x[field]) !== norm(w[field])).map(x => x[field]);
+  return shuffle([...new Set(pool)]).slice(0, 3);
+}
+
+function renderQ() {
+  Q.answered = false; Q.shownAt = Date.now(); Q.hint = false;
+  const w = Q.list[Q.i], total = Q.list.length, s = S.stats[w.no];
+  $('q-label').textContent = `${Q.label}・${DIR_LABEL[Q.dir]}`;
+  $('q-count').textContent = `${Q.i + 1} / ${total}`;
+  $('q-fill').style.width = `${(Q.i / total) * 100}%`;
+  const tags = `<div class="qmeta"><span class="tag en">No.${w.no}</span>${status(w.no) === 'new' ? '<span class="tag new">はじめて</span>' : ''}${s && s.wrong ? `<span class="tag ng">🔥 ミス${s.w}回</span>` : ''}</div>`;
+  const showEn = Q.dir === 'en2ja';
+  const isJaPrompt = Q.dir === 'ja2en' || Q.dir === 'spell';
+  let prompt;
+  if (Q.dir === 'listen') prompt = `<div class="qprompt" id="q-prompt" style="font-size:40px">🎧</div><div class="small muted">音声を聞いて、意味を選ぼう</div>`;
+  else if (showEn) prompt = `<div class="qprompt en" id="q-prompt">${esc(w.en)}</div>`;
+  else prompt = `<div class="qprompt ja ${w.ja.length > 18 ? 'long' : ''}" id="q-prompt">${esc(w.ja)}</div>`;
+  const audio = `<div class="audio ${isJaPrompt ? 'hidden' : ''}" id="q-audio"><button id="sp-n">🔊 発音</button><button id="sp-s">🐢 ゆっくり</button></div>`;
+
+  let body = `<div class="qcard" id="q-card">${tags}${prompt}${audio}</div>`;
+  const total4 = Object.keys(S.words).length >= 4;
+
+  if (Q.dir === 'spell') {
+    body += `<div class="spell"><input id="sp-in" class="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="英語でつづりを入力" enterkeyhint="done">
+      <div class="hint hidden" id="sp-hint"></div>
+      <div class="acts" id="sp-acts"><button class="btn ghost sm" id="sp-hbtn">💡 ヒント</button><button class="btn primary sm" id="sp-ok">答える</button></div>
+      <button class="opt skip" id="sp-skip" style="margin-top:8px;justify-content:center">わからない（答えを見る）</button>
+      <div class="res hidden" id="sp-res"></div></div>`;
+  } else if (!total4) {
+    body += `<div id="sg"><button class="btn sub" id="sg-show">答えを見る</button></div>
+      <div class="small muted" style="text-align:center">※登録が4語以上になると4択になります</div>`;
+  } else {
+    const field = Q.dir === 'ja2en' ? 'en' : 'ja';
+    const choices = shuffle([{ t: w[field], ok: true }, ...distractors(w, field).map(t => ({ t, ok: false }))]);
+    body += `<div class="opts" id="opts">${choices.map((c, k) => `<button class="opt ${field === 'en' ? 'en' : ''}" data-ok="${c.ok ? 1 : 0}"><span class="k">${'ABCD'[k]}</span><span>${esc(c.t)}</span></button>`).join('')}
+      <button class="opt skip" data-ok="0" data-skip="1"><span class="k">?</span><span>わからない（苦手に入れる）</span></button></div>`;
+  }
+  body += `<div id="q-fb"></div><button class="btn primary hidden" id="q-next"></button>`;
+  $('q-body').innerHTML = body;
+  $('q-body').scrollTop = 0;
+
+  const spN = $('sp-n'), spS = $('sp-s');
+  spN.onclick = () => speak(w.en, 1, spN);
+  spS.onclick = () => speak(w.en, 0.6, spS);
+  if (Q.dir === 'listen') setTimeout(() => speak(w.en, 1, spN), 200);
+  else if (showEn && S.prefs.auto) speak(w.en, 1, spN);
+
+  if (Q.dir === 'spell') {
+    const inp = $('sp-in');
+    setTimeout(() => inp.focus(), 60);
+    const submit = () => {
+      if (Q.answered) return;
+      const v = norm(inp.value); if (!v) { inp.focus(); return; }
+      const accepts = new Set([norm(w.en), ...allWords().filter(x => norm(x.ja) === norm(w.ja)).map(x => norm(x.en))]);
+      answer(accepts.has(v), null, { typed: inp.value });
+    };
+    $('sp-ok').onclick = submit;
+    inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); } };
+    $('sp-hbtn').onclick = () => {
+      Q.hint = true; const h = $('sp-hint');
+      h.textContent = `💡 ${w.en.charAt(0)}で始まる ${w.en.replace(/\s/g, '').length}文字`;
+      h.classList.remove('hidden'); $('sp-hbtn').disabled = true; inp.focus();
+    };
+    $('sp-skip').onclick = () => { if (tooSoon()) return; answer(false, null, { typed: inp.value, skipped: true }); };
+  } else if (!total4) {
+    $('sg-show').onclick = () => {
+      const ans = Q.dir === 'ja2en' ? w.en : w.ja;
+      $('sg').innerHTML = `<div class="answer-reveal ${Q.dir === 'ja2en' ? 'en' : ''}">${esc(ans)}</div>
+        <div class="selfgrade" style="margin-top:8px"><button class="btn danger" id="sg-ng">✕ わからなかった</button><button class="btn sub" id="sg-ok" style="background:var(--ok-soft);color:var(--ok)">○ 覚えてた</button></div>`;
+      if (Q.dir !== 'en2ja' && Q.dir !== 'listen') { $('q-audio').classList.remove('hidden'); }
+      if (Q.dir === 'listen') { const p = $('q-prompt'); p.className = 'qprompt en'; p.style.fontSize = ''; p.textContent = w.en; }
+      $('sg-ok').onclick = () => { $('sg').querySelector('.selfgrade').remove(); answer(true, null, { self: true }); };
+      $('sg-ng').onclick = () => { $('sg').querySelector('.selfgrade').remove(); answer(false, null, { self: true }); };
+    };
+  } else {
+    document.querySelectorAll('#opts .opt').forEach(b => b.onclick = () => {
+      if (tooSoon() || Q.answered) return;
+      answer(b.dataset.ok === '1', b.dataset.skip ? null : b);
+    });
+  }
+}
+
+function srs(s, ok, hint) {
+  if (!ok || hint) { s.stage = 0; s.due = addDays(SRS[0]); return hint && ok ? '📅 ヒントを使ったので明日も復習' : '📅 明日の復習に出ます'; }
+  const today = dstr();
+  if (!s.due) {
+    return s.grad ? '🎓 復習完了ずみ' : '';
+  }
+  if (s.due > today) return `📅 次の復習は ${s.due.slice(5).replace('-', '/')}`;
+  const next = (s.stage || 0) + 1;
+  if (next >= SRS.length) { delete s.due; delete s.stage; s.grad = true; return '🎓 復習完了！完全に覚えました'; }
+  s.stage = next; s.due = addDays(SRS[next]);
+  return `📅 次の復習は ${SRS[next]}日後`;
+}
+
+function diffHtml(typed, ans) {
+  const a = norm(ans), u = norm(typed);
+  if (!u) return '<span class="muted">（未入力）</span>';
+  let h = ''; for (let i = 0; i < u.length; i++) h += u[i] === a[i] ? esc(u[i]) : `<span class="diff-ng">${esc(u[i])}</span>`;
+  return h;
+}
+
+function answer(ok, btn, opt = {}) {
+  if (Q.answered) return;
+  Q.answered = true;
+  const w = Q.list[Q.i];
+  const s = st(w.no);
+  const wasWrong = !!s.wrong;
+  s.last = new Date().toISOString();
+  sfx(ok);
+  if (ok) { Q.score++; s.c++; s.wrong = false; }
+  else { Q.missed.push(w); s.w++; s.wrong = true; $('q-card').classList.add('shake'); }
+  const note = srs(s, ok, Q.hint && ok);
+  save();
+
+  if (Q.dir === 'listen') { const p = $('q-prompt'); p.className = 'qprompt en'; p.style.fontSize = ''; p.textContent = w.en; }
+  if (Q.dir === 'ja2en' || Q.dir === 'spell') { $('q-audio').classList.remove('hidden'); if (S.prefs.auto) speak(w.en, 1, $('sp-n')); }
+
+  if (Q.dir === 'spell') {
+    const inp = $('sp-in'); inp.disabled = true; inp.blur(); inp.classList.add(ok ? 'ok' : 'ng');
+    $('sp-acts').classList.add('hidden'); $('sp-skip').classList.add('hidden'); $('sp-hint').classList.add('hidden');
+    const r = $('sp-res'); r.classList.remove('hidden');
+    r.innerHTML = ok ? `<span class="en" style="color:var(--ok);font-size:20px">✓ ${esc(w.en)}</span>`
+      : `<div class="small muted">あなたの答え：<span class="en" style="font-size:16px">${diffHtml(opt.typed, w.en)}</span></div><div class="en" style="color:var(--ok);font-size:20px">正解：${esc(w.en)}</div>`;
+  }
+  document.querySelectorAll('#opts .opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') { b.classList.add('right'); b.querySelector('.k').textContent = '✓'; }
+    else if (b === btn) { b.classList.add('wrong'); b.querySelector('.k').textContent = '✕'; }
+    else b.classList.add('dim');
+  });
+
+  const head = ok ? (Q.hint ? '⭕ 正解（ヒントあり）' : '⭕ 正解！') : (btn || opt.typed && !opt.skipped ? '❌ 不正解' : (opt.self ? '📝 苦手に記録' : '⏭ スキップ'));
+  const sub = ok ? (Q.hint ? note : [wasWrong ? '✨ 苦手から外れました' : '', note].filter(Boolean).join('　') || '習得に記録') : `🔥 苦手に記録　${note}`;
+  $('q-fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'ng'}"><div class="st">${head}</div><div class="pair"><span class="en">${esc(w.en)}</span> ＝ ${esc(w.ja)}</div><div class="note">${sub}</div></div>`;
+  const nx = $('q-next');
+  nx.textContent = Q.i + 1 >= Q.list.length ? '結果を見る →' : '次の問題へ →';
+  nx.classList.remove('hidden');
+  nx.onclick = next;
+  setTimeout(() => nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
+}
+function next() {
+  if (Q.i + 1 < Q.list.length) { Q.i++; renderQ(); }
+  else result();
+}
+function result() {
+  $('q-fill').style.width = '100%';
+  const total = Q.list.length, pct = Math.round(Q.score / total * 100);
+  const C = 2 * Math.PI * 64;
+  const msg = pct === 100 ? 'パーフェクト！' : pct >= 80 ? 'よくできました' : pct >= 50 ? 'あと少し' : '苦手を復習しよう';
+  const color = pct >= 80 ? 'var(--ok)' : pct >= 50 ? 'var(--warn)' : 'var(--ng)';
+  $('q-count').textContent = '結果';
+  $('q-body').innerHTML = `
+    <div class="qcard" style="min-height:0">
+      <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="64" stroke="var(--line)" stroke-width="12" fill="none"/>
+        <circle cx="75" cy="75" r="64" stroke="${color}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - Q.score / total)}" style="transition:stroke-dashoffset .8s"/></svg>
+        <div class="v"><b>${pct}%</b><span>${Q.score} / ${total}問</span></div></div>
+      <div style="font-weight:800;font-size:18px">${msg}</div>
+    </div>
+    ${Q.missed.length ? `<div class="card" style="margin:0"><div class="ctitle">まちがえた単語（${Q.missed.length}）</div><div class="mlist">${Q.missed.map(w => `<div class="mitem"><span class="no en">${w.no}</span><span class="e en">${esc(w.en)}</span><span>${esc(w.ja)}</span></div>`).join('')}</div></div>
+      <button class="btn primary" id="r-retry">🔥 まちがえた単語をもう一度</button>` : ''}
+    <button class="btn ${Q.missed.length ? 'ghost' : 'primary'}" id="r-home">テスト画面にもどる</button>`;
+  if (Q.missed.length) $('r-retry').onclick = () => { const m = [...Q.missed]; startQuiz(shuffle(m), 'ミス再挑戦'); };
+  $('r-home').onclick = closeQuiz;
+}
+
+/* ========== 単語一覧 ========== */
+let listFilter = 'all';
+document.querySelectorAll('#list-filters .chip').forEach(c => c.onclick = () => {
+  listFilter = c.dataset.f;
+  document.querySelectorAll('#list-filters .chip').forEach(x => x.classList.toggle('on', x === c));
+  renderList();
+});
+$('list-search').oninput = () => renderList();
+function renderList() {
+  const q = norm($('list-search').value);
+  let list = allWords();
+  if (listFilter !== 'all') list = list.filter(w => status(w.no) === listFilter);
+  if (q) list = list.filter(w => String(w.no) === q || norm(w.en).includes(q) || norm(w.ja).includes(q));
+  $('list-count').textContent = `${list.length}語`;
+  $('list-body').innerHTML = list.length
+    ? list.map(w => { const s = status(w.no); return `<button class="wrow" data-no="${w.no}"><span class="dot ${s === 'ok' ? 'ok' : s === 'ng' ? 'ng' : ''}"></span><span class="no en">${w.no}</span><span class="e en">${esc(w.en)}</span><span class="j">${esc(w.ja)}</span></button>`; }).join('')
+    : `<div class="empty small muted">該当する単語はありません</div>`;
+  document.querySelectorAll('#list-body .wrow').forEach(r => r.onclick = () => openEdit(+r.dataset.no));
+}
+let editNo = null, delArmed = false;
+function openEdit(no) {
+  const w = S.words[no]; if (!w) return;
+  editNo = no; delArmed = false;
+  $('edit-title').textContent = `No.${no} を編集`;
+  $('edit-en').value = w.en; $('edit-ja').value = w.ja;
+  const s = S.stats[no];
+  $('edit-stat').textContent = s && (s.c + s.w) ? `正解 ${s.c}回・まちがい ${s.w}回${s.wrong ? '（苦手）' : ''}${s.due ? `・次の復習 ${s.due.slice(5).replace('-', '/')}` : ''}` : 'まだテストしていません';
+  $('edit-del').textContent = '削除';
+  $('edit-modal').classList.remove('hidden');
+}
+$('edit-cancel').onclick = () => $('edit-modal').classList.add('hidden');
+$('edit-modal').onclick = e => { if (e.target.id === 'edit-modal') $('edit-modal').classList.add('hidden'); };
+$('edit-speak').onclick = () => speak($('edit-en').value, 1);
+$('edit-save').onclick = () => {
+  const en = $('edit-en').value.trim(), ja = $('edit-ja').value.trim();
+  if (!en || !ja) { toast('英単語と意味を入力してください'); return; }
+  S.words[editNo] = { no: editNo, en, ja }; save();
+  $('edit-modal').classList.add('hidden'); renderList(); toast('保存しました');
+};
+$('edit-del').onclick = () => {
+  if (!delArmed) { delArmed = true; $('edit-del').textContent = 'もう一度押すと削除'; return; }
+  delete S.words[editNo]; delete S.stats[editNo]; save();
+  $('edit-modal').classList.add('hidden'); renderList(); updateHead(); toast('削除しました');
+};
+
+/* ========== 追加 ========== */
+const AI_PROMPT = `この画像は英単語帳のページです。見出し語だけを読み取って、次の形式で1行に1語ずつ出力してください。
+
+番号 | 英単語 | 意味
+
+・番号は見出し語の番号（半角数字）
+・意味は日本語の訳語だけ。複数あるときは「；」でつなぐ
+・品詞、発音記号、派生語、関連語、例文は入れない
+・ページ内の見出し語はすべて、番号順に出力する
+・読み取れない文字があっても推測で補わず、その行の最後に「？」を付ける
+・前置きや説明は書かず、全体をコードブロックに入れる
+
+出力例：
+301 | abandon | を捨てる；を断念する
+302 | absorb | を吸収する`;
+$('ai-prompt').textContent = AI_PROMPT;
+$('copy-prompt').onclick = async () => {
+  try { await navigator.clipboard.writeText(AI_PROMPT); toast('指示文をコピーしました'); }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents($('ai-prompt'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast('選択した文字をコピーしてください');
+  }
+};
+
+function parseLines(text) {
+  const ok = [], errs = [];
+  text.split(/\r?\n/).forEach((raw, idx) => {
+    let line = raw.trim();
+    if (!line || /^```/.test(line) || /^(番号|No\.?)\s*[|｜]/i.test(line) || /^[-|:\s]+$/.test(line)) return;
+    line = line.replace(/^[-*・]\s*/, '');
+    let no, en, ja;
+    const byBar = line.split(/\s*[|｜\t]\s*/).filter(x => x !== '');
+    if (byBar.length >= 3) {
+      no = byBar[0]; en = byBar[1]; ja = byBar.slice(2).join('；');
+    } else {
+      // 区切りがないとき：「番号 英単語 意味」
+      const n = line.normalize('NFKC');
+      const m = n.match(/^(\d+)[\s.:,、]*([A-Za-z][A-Za-z '\-.~]*?)[\s,:、]+([^\x00-\x7F(\[~].*|[(\[~].*[^\x00-\x7F].*)$/);
+      if (m) { no = m[1]; en = m[2]; ja = line.slice(line.length - m[3].length); }
+    }
+    no = parseInt(String(no ?? '').normalize('NFKC').replace(/[^\d]/g, ''), 10);
+    en = String(en ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+    ja = String(ja ?? '').trim();
+    const unsure = /[?？]\s*$/.test(ja);
+    if (!no || !en || !ja || !/[A-Za-z]/.test(en)) { errs.push({ line: idx + 1, raw }); return; }
+    ok.push({ no, en, ja, unsure });
+  });
+  // 同じ番号が貼り付け内で重なったら後のほうを採用
+  const map = new Map(); ok.forEach(o => map.set(o.no, o));
+  return { items: [...map.values()].sort((a, b) => a.no - b.no), errs };
+}
+let pending = null;
+$('paste-clear').onclick = () => { $('paste').value = ''; $('preview').classList.add('hidden'); pending = null; };
+$('paste-parse').onclick = () => {
+  const { items, errs } = parseLines($('paste').value);
+  const pv = $('preview');
+  pv.classList.remove('hidden');
+  if (!items.length) {
+    pending = null;
+    pv.innerHTML = `<div class="errs">読み込める行がありませんでした。「番号 | 英単語 | 意味」の形になっているか確認してください。</div>`;
+    return;
+  }
+  pending = items;
+  const upd = items.filter(i => S.words[i.no]).length;
+  const unsure = items.filter(i => i.unsure).length;
+  pv.innerHTML = `
+    ${errs.length ? `<div class="errs">読み込めなかった行（${errs.length}）：<br>${errs.slice(0, 8).map(e => esc(e.raw)).join('<br>')}${errs.length > 8 ? '<br>…' : ''}</div>` : ''}
+    <div class="sum">新しく ${items.length - upd}語${upd ? `・上書き ${upd}語（黄色）` : ''}${unsure ? `・<span style="color:var(--ng)">？付き ${unsure}語は要確認</span>` : ''}</div>
+    <div class="prevwrap"><table>${items.map(i => `<tr class="${S.words[i.no] ? 'upd' : ''}"><td class="n en">${i.no}</td><td class="e en">${esc(i.en)}</td><td${i.unsure ? ' style="color:var(--ng)"' : ''}>${esc(i.ja)}</td></tr>`).join('')}</table></div>
+    <p class="small muted" style="margin:0 0 10px">AIの読み取りはまちがえることがあります。単語帳と見くらべてから登録してください（登録後も「単語一覧」から直せます）。</p>
+    <button class="btn primary" id="commit">この${items.length}語を登録する</button>`;
+  $('commit').onclick = () => {
+    if (!pending) return;
+    pending.forEach(i => {
+      const old = S.words[i.no];
+      if (old && norm(old.en) !== norm(i.en)) delete S.stats[i.no];
+      S.words[i.no] = { no: i.no, en: i.en, ja: i.ja.replace(/\s*[?？]\s*$/, '') };
+    });
+    save(); toast(`${pending.length}語を登録しました`);
+    pending = null; $('paste').value = ''; pv.classList.add('hidden'); updateHead();
+  };
+};
+$('one-add').onclick = () => {
+  const no = parseInt($('one-no').value, 10), en = $('one-en').value.trim(), ja = $('one-ja').value.trim();
+  if (!no || !en || !ja) { toast('番号・英単語・意味をすべて入力してください'); return; }
+  const existed = !!S.words[no];
+  if (existed && norm(S.words[no].en) !== norm(en)) delete S.stats[no];
+  S.words[no] = { no, en, ja }; save(); updateHead();
+  toast(existed ? `No.${no} を上書きしました` : `No.${no} を追加しました`);
+  $('one-no').value = no + 1; $('one-en').value = ''; $('one-ja').value = ''; $('one-en').focus();
+};
+
+/* ========== 設定 ========== */
+function renderSet() {
+  $('sw-auto').classList.toggle('on', S.prefs.auto);
+  $('sw-sound').classList.toggle('on', S.prefs.sound);
+  armed = {};
+  $('reset-stats').textContent = 'すべての成績を消す（単語は残す）';
+  $('reset-all').textContent = '単語も成績もすべて削除する';
+  $('reset-range').textContent = 'この範囲の成績を消す';
+  $('del-range').textContent = 'この範囲の単語を削除';
+}
+$('sw-auto').onclick = () => { S.prefs.auto = !S.prefs.auto; save(); renderSet(); };
+$('sw-sound').onclick = () => { S.prefs.sound = !S.prefs.sound; save(); renderSet(); if (S.prefs.sound) { ctx(); sfx(true); } };
+let armed = {};
+function confirmTap(id, label, fn) {
+  $(id).onclick = () => {
+    if (!armed[id]) { armed[id] = true; $(id).textContent = '⚠️ もう一度押すと実行'; return; }
+    fn(); renderSet(); updateHead();
+  };
+}
+function rangeVals() {
+  const f = parseInt($('del-from').value, 10), t = parseInt($('del-to').value, 10);
+  if (isNaN(f) || isNaN(t)) { toast('番号の範囲を入力してください'); return null; }
+  return f <= t ? [f, t] : [t, f];
+}
+confirmTap('reset-range', '', () => { const r = rangeVals(); if (!r) return; let n = 0; Object.keys(S.stats).forEach(k => { if (+k >= r[0] && +k <= r[1]) { delete S.stats[k]; n++; } }); save(); toast(`No.${r[0]}–${r[1]} の成績を消しました`); });
+confirmTap('del-range', '', () => { const r = rangeVals(); if (!r) return; let n = 0; Object.keys(S.words).forEach(k => { if (+k >= r[0] && +k <= r[1]) { delete S.words[k]; delete S.stats[k]; n++; } }); save(); toast(`${n}語を削除しました`); });
+confirmTap('reset-stats', '', () => { S.stats = {}; save(); toast('すべての成績を消しました'); });
+confirmTap('reset-all', '', () => { S.words = {}; S.stats = {}; S.prefs.from = S.prefs.to = null; save(); toast('すべて削除しました'); });
+
+$('export').onclick = () => {
+  const data = JSON.stringify({ app: 'my-wordtest', version: 1, savedAt: new Date().toISOString(), words: S.words, stats: S.stats, prefs: S.prefs });
+  const blob = new Blob([data], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `単語テスト_バックアップ_${dstr()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('バックアップを保存しました');
+};
+$('import').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d.words || typeof d.words !== 'object') throw new Error();
+      S.words = d.words; S.stats = d.stats || {}; Object.assign(S.prefs, d.prefs || {});
+      save(); updateHead(); toast(`${Object.keys(S.words).length}語を読み込みました`);
+    } catch (err) { toast('このファイルは読み込めませんでした'); }
+    e.target.value = '';
+  };
+  r.readAsText(f);
+};
+
+/* ========== 起動 ========== */
+load();
+go('home');
+</script>
+</body>
+</html>
