@@ -96,6 +96,8 @@ main{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-i
 
 .review{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:none}
 .review .ico{font-size:26px}
+.review.off{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.review.off .t span{color:var(--sub);opacity:1}
 .review .t{flex:1}
 .review .t b{display:block;font-size:15px}
 .review .t span{font-size:12px;opacity:.9}
@@ -413,6 +415,14 @@ function dueList() {
   const t = dstr();
   return allWords().filter(w => { const s = S.stats[w.no]; return s && s.due && s.due <= t; });
 }
+function nextDueText() {
+  const t = dstr(); const map = {};
+  Object.values(S.stats).forEach(x => { if (x && x.due && x.due > t) map[x.due] = (map[x.due] || 0) + 1; });
+  const days = Object.keys(map).sort();
+  if (!days.length) return 'まちがえた単語は、次の日に復習に出ます';
+  const d = days[0];
+  return `次は ${+d.slice(5, 7)}/${+d.slice(8)} に${map[d]}語`;
+}
 function inRange(from, to) { return allWords().filter(w => w.no >= from && w.no <= to); }
 
 /* ========== 音声・効果音 ========== */
@@ -506,7 +516,9 @@ function renderHome() {
   const bl = blocks();
 
   el.innerHTML = `
-    ${due.length ? `<div class="card review"><div class="ico">📅</div><div class="t"><b>今日の復習 ${due.length}語</b><span>前に解いた単語の復習日です</span></div><button id="start-review">始める</button></div>` : ''}
+    ${due.length
+      ? `<div class="card review"><div class="ico">📅</div><div class="t"><b>今日の復習 ${due.length}語</b><span>前に解いた単語の復習日です</span></div><button id="start-review">始める</button></div>`
+      : `<div class="card review off"><div class="ico">✅</div><div class="t"><b>今日の復習はありません</b><span>${nextDueText()}</span></div></div>`}
     <div class="card">
       <div class="ctitle">学習状況</div>
       <div class="tiles">
