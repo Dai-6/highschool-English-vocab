@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -361,6 +361,15 @@ select.sel{padding-right:30px;background-position:calc(100% - 16px) 50%,calc(100
 .help h4{margin:16px 0 4px;font-size:14px;font-weight:800;color:#96f0ff;text-shadow:0 0 6px rgba(34,211,238,.7),0 0 12px rgba(34,211,238,.35)}
 .help .ctitle+h4{margin-top:4px}
 .help p{margin:0 0 4px;line-height:1.65}
+/* iPhoneの自動ズーム・横ずれ対策 */
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+input,select,textarea{font-size:16px!important}
+.num{font-size:18px!important}
+.spell input{font-size:22px!important}
+.range .num,.field,.field input,select.sel,.cnt-in,.search,textarea{min-width:0;max-width:100%}
+.sheet,.card{box-sizing:border-box;max-width:100%}
+.sheet{width:100%;overflow-x:hidden}
+.cnt-in::placeholder{font-size:13px;font-weight:800}
 </style>
 </head>
 <body>
