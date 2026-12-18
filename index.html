@@ -918,7 +918,7 @@ function renderHome() {
     $('ng-lbl').textContent = ngc ? `苦手だけテスト（${ngc}語）` : '苦手だけテスト（なし）';
     const pdfOk = P.dir === 'en2ja' || P.dir === 'ja2en';
     $('start-pdf').disabled = !l.length || !pdfOk;
-    $('pdf-lbl').textContent = pdfOk ? `紙のテストを作る（PDF・${P.dir === 'en2ja' ? '英→日' : '日→英'}）` : '紙のテスト（PDF）は英→日・日→英のときに使えます';
+    $('pdf-lbl').textContent = pdfOk ? `紙のテストを作る（PDF・${P.dir === 'en2ja' ? '英→日' : '日→英'}）` : 'PDF出力は英→日・日→英のみ';
     document.querySelectorAll('#cnt-row .chip').forEach(c => c.classList.toggle('on', !cntIn.value && +c.dataset.c === P.count));
     document.querySelectorAll('#ord-seg button').forEach(b => b.classList.toggle('on', b.dataset.o === P.order));
     return l;
