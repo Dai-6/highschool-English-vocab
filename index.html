@@ -450,6 +450,7 @@ input,select,textarea{font-size:16px!important}
     <div class="card">
       <div class="ctitle">アプリ</div>
       <div class="set"><div class="l"><b>タイトル</b><span id="set-title"></span><span>全角12文字まで（英数字だけなら16文字まで）。最初の単語がピンク、残りが水色で表示されます。</span></div><button class="btn ghost sm" id="edit-title" style="width:auto;padding:8px 14px">変更</button></div>
+      <div class="set"><div class="l"><b>バージョン</b><span id="app-ver"></span></div></div>
       <div class="set"><div class="l"><b>英語を自動で読み上げる</b><span>英単語が出たときに発音を流します</span></div><button class="sw" id="sw-auto"></button></div>
       <div class="set"><div class="l"><b>効果音</b><span>正解・不正解の音</span></div><button class="sw" id="sw-sound"></button></div>
     </div>
@@ -605,6 +606,8 @@ const OLD_KEY = 'my_wordtest_hs_v1';
 const SRS = [1, 3, 7, 14, 30];
 const BLOCK = 50;
 const DEFAULT_TITLE = 'WORD TEST MAKER';
+const APP_VERSION = '1.0.0';
+const APP_DATE = '2026-12-18';
 let S = freshState();
 function freshState() {
   return { title: DEFAULT_TITLE, books: [], words: {}, stats: {}, hist: [],
@@ -1549,6 +1552,7 @@ $('one-add').onclick = () => {
 /* ========== 設定 ========== */
 function renderSet() {
   applyTitle();
+  $('app-ver').textContent = `ver ${APP_VERSION}（${APP_DATE.replace(/-/g, '/')} 更新）`;
   $('sw-auto').classList.toggle('on', S.prefs.auto);
   $('sw-sound').classList.toggle('on', S.prefs.sound);
   const cnt = {}; Object.values(S.words).forEach(w => { cnt[w.b] = (cnt[w.b] || 0) + 1; cnt[w.b + '|' + w.s] = (cnt[w.b + '|' + w.s] || 0) + 1; });
